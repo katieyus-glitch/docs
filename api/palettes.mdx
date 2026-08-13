@@ -1,0 +1,310 @@
+---
+title: "Palettes API — create, read, update, and delete palettes"
+sidebarTitle: "Palettes"
+description: "REST API endpoints for managing Color Cult palettes. Create palettes with colors and tags, list your palettes, update, and delete via HTTPS requests."
+---
+
+Palettes are the core resource in Color Cult. Each palette holds a named set of colors, optional tags for organization, and a visibility flag that controls whether other users can discover it. The endpoints below let you create and manage palettes programmatically — useful for syncing design tokens, building integrations, or automating brand updates.
+
+All requests require an `Authorization: Bearer YOUR_API_KEY` header. Responses return JSON; single-object responses wrap the resource in a `data` key, while list responses wrap results in a `results` array.
+
+---
+
+## Endpoints
+
+### GET /v1/palettes
+
+Returns a paginated list of all palettes belonging to your account. Use the `tag` query parameter to narrow results to palettes that carry a specific tag.
+
+<ParamField query="page" type="integer" default="1">
+  The page number to retrieve.
+</ParamField>
+
+<ParamField query="per_page" type="integer" default="20">
+  Number of palettes to return per page. Maximum is `100`.
+</ParamField>
+
+<ParamField query="tag" type="string">
+  Filter results to palettes that include this tag (e.g. `brand`).
+</ParamField>
+
+```bash
+curl https://api.colorcult.com/v1/palettes \
+  -H "Authorization: Bearer YOUR_API_KEY"
+```
+
+**Example response**
+
+```json
+{
+  "results": [
+    {
+      "id": "pal_01HZ8XKJQ9...",
+      "name": "Brand Colors",
+      "description": "Official brand palette",
+      "colors": [
+        { "hex": "#C94A2F", "name": "Primary",   "role": "primary"   },
+        { "hex": "#E8704A", "name": "Secondary", "role": "secondary" },
+        { "hex": "#9B2D15", "name": "Accent",    "role": "accent"    },
+        { "hex": "#F5F0EE", "name": "Neutral",   "role": "neutral"   }
+      ],
+      "tags": ["brand", "marketing"],
+      "public": false,
+      "created_at": "2024-06-01T12:00:00Z",
+      "updated_at": "2024-06-15T09:30:00Z"
+    }
+  ]
+}
+```
+
+---
+
+### POST /v1/palettes
+
+Creates a new palette. You must supply at least a `name` and one or more `colors`. Colors can optionally carry a human-readable `name` and a semantic `role`.
+
+<ParamField body="name" type="string" required>
+  Display name for the palette (e.g. `"Brand Colors"`).
+</ParamField>
+
+<ParamField body="description" type="string">
+  A short description of the palette's purpose.
+</ParamField>
+
+<ParamField body="colors" type="array" required>
+  Array of color objects to include in the palette.
+
+  <Expandable title="Color object fields">
+    <ParamField body="hex" type="string" required>
+      Hex color value including the `#` prefix (e.g. `"#C94A2F"`).
+    </ParamField>
+    <ParamField body="name" type="string">
+      Optional human-readable label for the color (e.g. `"Primary"`).
+    </ParamField>
+    <ParamField body="role" type="string">
+      Optional semantic role. One of: `primary`, `secondary`, `accent`, `neutral`, `background`, `surface`, `text`, `border`, `error`, `warning`, `success`.
+    </ParamField>
+  </Expandable>
+</ParamField>
+
+<ParamField body="tags" type="array">
+  Array of tag strings for organizing and filtering palettes (e.g. `["brand", "marketing"]`).
+</ParamField>
+
+<ParamField body="public" type="boolean" default="false">
+  When `true`, the palette is discoverable by other Color Cult users.
+</ParamField>
+
+```bash
+curl -X POST https://api.colorcult.com/v1/palettes \
+  -H "Authorization: Bearer YOUR_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "name": "Brand Colors",
+    "description": "Official brand palette",
+    "colors": [
+      { "hex": "#C94A2F", "name": "Primary",   "role": "primary"   },
+      { "hex": "#E8704A", "name": "Secondary", "role": "secondary" },
+      { "hex": "#9B2D15", "name": "Accent",    "role": "accent"    },
+      { "hex": "#F5F0EE", "name": "Neutral",   "role": "neutral"   }
+    ],
+    "tags": ["brand", "marketing"],
+    "public": false
+  }'
+```
+
+**Example response**
+
+```json
+{
+  "data": {
+    "id": "pal_01HZ8XKJQ9...",
+    "name": "Brand Colors",
+    "description": "Official brand palette",
+    "colors": [
+      { "hex": "#C94A2F", "name": "Primary",   "role": "primary"   },
+      { "hex": "#E8704A", "name": "Secondary", "role": "secondary" },
+      { "hex": "#9B2D15", "name": "Accent",    "role": "accent"    },
+      { "hex": "#F5F0EE", "name": "Neutral",   "role": "neutral"   }
+    ],
+    "tags": ["brand", "marketing"],
+    "public": false,
+    "created_at": "2024-06-01T12:00:00Z",
+    "updated_at": "2024-06-01T12:00:00Z"
+  }
+}
+```
+
+---
+
+### GET /v1/palettes/:id
+
+Retrieves a single palette by its ID.
+
+<ParamField path="id" type="string" required>
+  The unique identifier of the palette (e.g. `pal_01HZ8XKJQ9...`).
+</ParamField>
+
+```bash
+curl https://api.colorcult.com/v1/palettes/pal_01HZ8XKJQ9... \
+  -H "Authorization: Bearer YOUR_API_KEY"
+```
+
+**Example response**
+
+```json
+{
+  "data": {
+    "id": "pal_01HZ8XKJQ9...",
+    "name": "Brand Colors",
+    "description": "Official brand palette",
+    "colors": [
+      { "hex": "#C94A2F", "name": "Primary",   "role": "primary"   },
+      { "hex": "#E8704A", "name": "Secondary", "role": "secondary" },
+      { "hex": "#9B2D15", "name": "Accent",    "role": "accent"    },
+      { "hex": "#F5F0EE", "name": "Neutral",   "role": "neutral"   }
+    ],
+    "tags": ["brand", "marketing"],
+    "public": false,
+    "created_at": "2024-06-01T12:00:00Z",
+    "updated_at": "2024-06-15T09:30:00Z"
+  }
+}
+```
+
+---
+
+### PATCH /v1/palettes/:id
+
+Updates one or more fields on an existing palette. Only the fields you include in the request body are changed — omitted fields retain their current values.
+
+<ParamField path="id" type="string" required>
+  The unique identifier of the palette to update.
+</ParamField>
+
+<ParamField body="name" type="string">
+  New display name for the palette.
+</ParamField>
+
+<ParamField body="description" type="string">
+  New description for the palette.
+</ParamField>
+
+<ParamField body="colors" type="array">
+  Replaces the palette's entire color list with the supplied array. Each object follows the same shape as in `POST /v1/palettes`.
+</ParamField>
+
+<ParamField body="tags" type="array">
+  Replaces the palette's tag list with the supplied array of strings.
+</ParamField>
+
+<ParamField body="public" type="boolean">
+  Updates the palette's visibility.
+</ParamField>
+
+<Note>
+  Updating `colors` performs a full replacement of the color list, not a merge. Include all colors you want to keep, not just the ones you're adding.
+</Note>
+
+```bash
+curl -X PATCH https://api.colorcult.com/v1/palettes/pal_01HZ8XKJQ9... \
+  -H "Authorization: Bearer YOUR_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "name": "Brand Colors — v2",
+    "public": true
+  }'
+```
+
+**Example response**
+
+```json
+{
+  "data": {
+    "id": "pal_01HZ8XKJQ9...",
+    "name": "Brand Colors — v2",
+    "description": "Official brand palette",
+    "colors": [
+      { "hex": "#C94A2F", "name": "Primary",   "role": "primary"   },
+      { "hex": "#E8704A", "name": "Secondary", "role": "secondary" },
+      { "hex": "#9B2D15", "name": "Accent",    "role": "accent"    },
+      { "hex": "#F5F0EE", "name": "Neutral",   "role": "neutral"   }
+    ],
+    "tags": ["brand", "marketing"],
+    "public": true,
+    "created_at": "2024-06-01T12:00:00Z",
+    "updated_at": "2024-06-15T09:30:00Z"
+  }
+}
+```
+
+---
+
+### DELETE /v1/palettes/:id
+
+Permanently deletes a palette and all of its color data. The palette is also removed from any collections it belongs to.
+
+<ParamField path="id" type="string" required>
+  The unique identifier of the palette to delete.
+</ParamField>
+
+<Warning>
+  Deletion is permanent and cannot be undone. If the palette is referenced by any collections, it will be removed from those collections automatically.
+</Warning>
+
+```bash
+curl -X DELETE https://api.colorcult.com/v1/palettes/pal_01HZ8XKJQ9... \
+  -H "Authorization: Bearer YOUR_API_KEY"
+```
+
+A successful deletion returns `204 No Content` with an empty response body.
+
+---
+
+## Response fields
+
+The following fields appear on every palette object returned by these endpoints.
+
+<ResponseField name="id" type="string">
+  Unique identifier for the palette, prefixed with `pal_`.
+</ResponseField>
+
+<ResponseField name="name" type="string">
+  Display name of the palette.
+</ResponseField>
+
+<ResponseField name="description" type="string">
+  Optional description of the palette's purpose.
+</ResponseField>
+
+<ResponseField name="colors" type="array">
+  Ordered list of color objects belonging to this palette.
+
+  <Expandable title="Color object fields">
+    <ResponseField name="hex" type="string">
+      Hex color value including the `#` prefix.
+    </ResponseField>
+    <ResponseField name="name" type="string">
+      Optional human-readable label.
+    </ResponseField>
+    <ResponseField name="role" type="string">
+      Optional semantic role (e.g. `primary`, `accent`).
+    </ResponseField>
+  </Expandable>
+</ResponseField>
+
+<ResponseField name="tags" type="array">
+  List of tag strings associated with the palette.
+</ResponseField>
+
+<ResponseField name="public" type="boolean">
+  Whether the palette is publicly discoverable.
+</ResponseField>
+
+<ResponseField name="created_at" type="string">
+  ISO 8601 timestamp of when the palette was created.
+</ResponseField>
+
+<ResponseField name="updated_at" type="string">
+  ISO 8601 timestamp of the most recent update.
+</ResponseField>

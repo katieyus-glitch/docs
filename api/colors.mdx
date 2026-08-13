@@ -1,0 +1,158 @@
+---
+title: "Colors API — search and analyze individual colors"
+sidebarTitle: "Colors"
+description: "Use the Color Cult Colors API to search colors by name or hex, get color details, and fetch analogous, complementary, or triadic harmonies."
+---
+
+The Colors API gives you tools to explore individual colors outside the context of a palette. You can search the Color Cult color library by name or hex value, and you can generate harmonic color sets from any starting color — handy for building palette suggestions, accessibility tooling, or generative design features in your own applications.
+
+All requests require an `Authorization: Bearer YOUR_API_KEY` header. Responses return JSON arrays of color objects wrapped in a `results` key.
+
+---
+
+## Endpoints
+
+### GET /v1/colors/search
+
+Searches the Color Cult color library and returns colors whose name or hex value matches your query string. Matching is case-insensitive and supports partial name matches.
+
+<ParamField query="q" type="string" required>
+  The search term. Accepts a color name (e.g. `"terracotta"`) or a hex value without the `#` prefix (e.g. `"C94A2F"`).
+</ParamField>
+
+<ParamField query="limit" type="integer" default="10">
+  Maximum number of results to return. Cannot exceed `50`.
+</ParamField>
+
+<Tip>
+  When searching by hex, omit the leading `#`. Searches for exact hex values are matched before name searches, so `q=C94A2F` will prioritize an exact match over partial name results.
+</Tip>
+
+```bash
+curl "https://api.colorcult.com/v1/colors/search?q=terracotta&limit=5" \
+  -H "Authorization: Bearer YOUR_API_KEY"
+```
+
+**Example response**
+
+```json
+{
+  "results": [
+    {
+      "hex": "#C94A2F",
+      "name": "Terracotta",
+      "tags": ["earthy", "warm", "red"]
+    },
+    {
+      "hex": "#E07050",
+      "name": "Light Terracotta",
+      "tags": ["earthy", "warm", "pastel"]
+    },
+    {
+      "hex": "#A03820",
+      "name": "Deep Terracotta",
+      "tags": ["earthy", "warm", "dark"]
+    }
+  ]
+}
+```
+
+<ResponseField name="hex" type="string">
+  Hex color value including the `#` prefix.
+</ResponseField>
+
+<ResponseField name="name" type="string">
+  Human-readable color name from the Color Cult library.
+</ResponseField>
+
+<ResponseField name="tags" type="array">
+  Descriptive tags associated with the color (e.g. mood, temperature, or category).
+</ResponseField>
+
+---
+
+### GET /v1/colors/:hex/harmonies
+
+Returns a set of harmonically related colors derived from the given base color. Use this endpoint to programmatically generate color pairings, build contrast checks, or seed new palette ideas.
+
+<ParamField path="hex" type="string" required>
+  The base color as a hex value **without** the `#` prefix (e.g. `C94A2F`).
+</ParamField>
+
+<ParamField query="type" type="string" required>
+  The harmony relationship to compute. Accepted values:
+
+  | Value | Description |
+  |---|---|
+  | `analogous` | Colors adjacent on the color wheel (±30°) |
+  | `complementary` | Color directly opposite on the wheel (180°) |
+  | `triadic` | Three colors evenly spaced at 120° intervals |
+  | `split-complementary` | Base color plus two colors flanking its complement (±30° from 180°) |
+  | `tetradic` | Four colors forming a rectangle on the color wheel (90° intervals) |
+</ParamField>
+
+<Note>
+  The base color is not included in the response — only the derived harmony colors are returned. If you need the base color in a palette, append it manually alongside the `results`.
+</Note>
+
+```bash
+curl "https://api.colorcult.com/v1/colors/C94A2F/harmonies?type=triadic" \
+  -H "Authorization: Bearer YOUR_API_KEY"
+```
+
+**Example response**
+
+```json
+{
+  "base": {
+    "hex": "#C94A2F",
+    "name": "Terracotta"
+  },
+  "type": "triadic",
+  "results": [
+    {
+      "hex": "#2FC94A",
+      "name": "Spring Green",
+      "angle": 120
+    },
+    {
+      "hex": "#4A2FC9",
+      "name": "Slate Blue",
+      "angle": 240
+    }
+  ]
+}
+```
+
+<ResponseField name="base" type="object">
+  The base color used to compute harmonies.
+
+  <Expandable title="Base color fields">
+    <ResponseField name="hex" type="string">
+      Hex value of the base color including the `#` prefix.
+    </ResponseField>
+    <ResponseField name="name" type="string">
+      Name of the base color, if recognized by the Color Cult library. May be `null` for custom hex values.
+    </ResponseField>
+  </Expandable>
+</ResponseField>
+
+<ResponseField name="type" type="string">
+  The harmony type that was applied, echoed back from the request.
+</ResponseField>
+
+<ResponseField name="results" type="array">
+  Array of harmony color objects derived from the base.
+
+  <Expandable title="Harmony color fields">
+    <ResponseField name="hex" type="string">
+      Hex value of the harmony color including the `#` prefix.
+    </ResponseField>
+    <ResponseField name="name" type="string">
+      Name of the harmony color, if recognized by the Color Cult library. May be `null`.
+    </ResponseField>
+    <ResponseField name="angle" type="integer">
+      The hue rotation in degrees (relative to the base color's hue) used to derive this color.
+    </ResponseField>
+  </Expandable>
+</ResponseField>

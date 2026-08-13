@@ -1,0 +1,103 @@
+---
+title: "Share color palettes and collections with your team"
+sidebarTitle: "Sharing"
+description: "Share Color Cult palettes publicly via link, invite team members by email, or embed swatches on any website."
+---
+
+Color Cult gives you three ways to share your palettes and collections: a public read-only link that works for anyone without an account, team sharing with email-based invitations and role-based permissions, and an embeddable iframe swatch you can drop onto any website or documentation page. You can use all three options independently or together on the same palette.
+
+## Public link sharing
+
+A public link lets anyone view your palette or collection without signing in to Color Cult. It is read-only — viewers cannot edit, duplicate, or export the palette unless they have their own account.
+
+<Steps>
+  <Step title="Open the Share panel">
+    Open the palette or collection you want to share, then click **Share** in the actions bar.
+  </Step>
+  <Step title="Enable the public link">
+    Toggle **Public Link** to the on position. Color Cult generates a unique URL for the palette or collection.
+  </Step>
+  <Step title="Copy the link">
+    Click **Copy Link** to copy the URL to your clipboard, then send it via email, chat, or any other channel.
+  </Step>
+</Steps>
+
+<Note>
+  Anyone who has the public link can view the palette — no Color Cult account required. They cannot make edits, leave comments, or access any other palettes in your workspace.
+</Note>
+
+## Team sharing
+
+Team sharing lets you invite specific people by email and control what they can do with your palette. This is the right option when you want collaborators who can actively work on the palette alongside you.
+
+<Steps>
+  <Step title="Open the Share panel">
+    Open the palette, then click **Share** in the actions bar.
+  </Step>
+  <Step title="Invite people">
+    Click **Invite People**, then enter the email address of the person you want to invite.
+  </Step>
+  <Step title="Set a role">
+    Choose a role for the invitee before sending:
+
+    <CardGroup cols={2}>
+      <Card title="Viewer" icon="eye">
+        Can view all colors and metadata in the palette. Cannot make any edits, rename colors, or change roles. Ideal for clients and stakeholders who need visibility without editing access.
+      </Card>
+      <Card title="Editor" icon="pencil">
+        Can add, rename, reorder, and delete colors; update palette metadata; and manage tags. Cannot delete the palette or manage other collaborators' access. Ideal for active teammates.
+      </Card>
+    </CardGroup>
+  </Step>
+  <Step title="Send the invite">
+    Click **Send Invite**. The invitee receives an email with a link to accept the invitation and access the palette. If they do not yet have a Color Cult account, they will be prompted to create one.
+  </Step>
+</Steps>
+
+## Embed on a website
+
+The embed option generates an `<iframe>` snippet that renders a live swatch view of your palette on any webpage. It is ideal for design system documentation sites, portfolio pages, or client-facing style guides.
+
+<Steps>
+  <Step title="Open the Share panel">
+    Open the palette, click **Share**, then select the **Embed** tab.
+  </Step>
+  <Step title="Copy the embed code">
+    Click **Copy Code** to copy the iframe snippet to your clipboard.
+  </Step>
+  <Step title="Paste into your website">
+    Paste the snippet into your HTML, markdown, or CMS wherever you want the swatch to appear.
+  </Step>
+</Steps>
+
+Your embed snippet will look like this:
+
+```html
+<iframe
+  src="https://app.colorcult.com/embed/palettes/YOUR_PALETTE_ID"
+  width="600"
+  height="120"
+  frameborder="0"
+  title="Color palette swatch"
+></iframe>
+```
+
+Replace `YOUR_PALETTE_ID` with the actual ID shown in the panel — Color Cult populates this automatically when you copy the code.
+
+<Note>
+  Embedded palettes always reflect the current live state of the palette. If you update the colors after embedding, the iframe on your website updates automatically — you do not need to re-paste the snippet.
+</Note>
+
+## Revoking access
+
+**Turning off the public link**
+
+Open **Share**, then toggle **Public Link** off. The URL is immediately invalidated — anyone visiting the old link will see a "palette not found" page.
+
+**Removing a team member**
+
+Open **Share**, find the person's name in the collaborator list, click the **⋯** menu next to their name, and select **Remove Access**. Their access is revoked immediately. They will not receive a notification.
+
+<Warning>
+  Revoking a public link or removing a collaborator takes effect instantly. If the embed is still live on an external website and you revoke the public link, the embedded swatch will stop loading for all visitors.
+</Warning>

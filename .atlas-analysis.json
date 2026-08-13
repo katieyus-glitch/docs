@@ -1,0 +1,81 @@
+{
+  "projectType": "saas",
+  "projectName": "Color Cult",
+  "projectDescription": "Color Cult is a color palette and design tool that helps creators discover, organize, and share beautiful color combinations.",
+  "theme": "willow",
+  "primaryColor": "#C94A2F",
+  "lightColor": "#E8704A",
+  "darkColor": "#9B2D15",
+  "navigation": {
+    "tabs": [
+      {
+        "tab": "Docs",
+        "groups": [
+          {
+            "group": "Get Started",
+            "pages": [
+              "introduction",
+              "quickstart"
+            ]
+          },
+          {
+            "group": "Guides",
+            "pages": [
+              "guides/palettes",
+              "guides/collections",
+              "guides/export",
+              "guides/sharing"
+            ]
+          },
+          {
+            "group": "Integrations",
+            "pages": [
+              "integrations/figma",
+              "integrations/llms-txt"
+            ]
+          }
+        ]
+      },
+      {
+        "tab": "API Reference",
+        "groups": [
+          {
+            "group": "Overview",
+            "pages": [
+              "api/introduction",
+              "api/authentication"
+            ]
+          },
+          {
+            "group": "Endpoints",
+            "pages": [
+              "api/palettes",
+              "api/colors",
+              "api/collections"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "keyFeatures": [
+    "Color palette generation and curation",
+    "Collection management",
+    "Export to multiple formats (CSS, Tailwind, Figma tokens)",
+    "Sharing and collaboration",
+    "REST API for programmatic access",
+    "llms.txt support for AI discoverability"
+  ],
+  "publicApiSurface": [
+    "GET /api/palettes",
+    "POST /api/palettes",
+    "GET /api/palettes/:id",
+    "PATCH /api/palettes/:id",
+    "DELETE /api/palettes/:id",
+    "GET /api/colors/search",
+    "GET /api/collections",
+    "POST /api/collections",
+    "/llms.txt",
+    "/llms-full.txt"
+  ]
+}

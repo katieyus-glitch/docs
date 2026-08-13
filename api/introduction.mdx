@@ -1,0 +1,97 @@
+---
+title: "Color Cult REST API — integrate palettes into your apps"
+sidebarTitle: "Overview"
+description: "The Color Cult REST API lets you create, read, update, and delete palettes and collections programmatically. Base URL: https://api.colorcult.com/v1."
+---
+
+The Color Cult REST API gives you programmatic access to everything inside your Color Cult account — palettes, colors, and collections. You can create and manage palettes, add or update individual colors, and organize your work into collections, all from your own applications and workflows. Every request goes to the base URL `https://api.colorcult.com/v1`, and every response comes back as JSON.
+
+## Base URL
+
+All API requests are made to the following base URL:
+
+```
+https://api.colorcult.com/v1
+```
+
+<Note>
+  All requests must use HTTPS. Plain HTTP requests will be rejected.
+</Note>
+
+## Request Format
+
+For `POST` and `PATCH` requests, send a JSON body and include the `Content-Type: application/json` header. `GET` and `DELETE` requests do not require a body.
+
+Here is a minimal example request using curl:
+
+```bash
+curl https://api.colorcult.com/v1/palettes \
+  -H "Authorization: Bearer YOUR_API_KEY" \
+  -H "Content-Type: application/json"
+```
+
+## Response Format
+
+Every response from the API is JSON. Successful responses wrap a single object in a `data` field, or return a list of objects in a `results` array.
+
+**Single object response:**
+
+```json
+{
+  "data": {
+    "id": "pal_01HZ8X...",
+    "name": "Brand Colors",
+    "colors": [...],
+    "created_at": "2024-06-01T12:00:00Z"
+  }
+}
+```
+
+**Error response:**
+
+```json
+{
+  "error": "Palette not found",
+  "code": "NOT_FOUND"
+}
+```
+
+## Rate Limits
+
+The API allows **1,000 requests per hour** per API key. Every response includes the following headers so you can track your usage:
+
+| Header | Description |
+|---|---|
+| `X-RateLimit-Limit` | Maximum requests allowed per hour |
+| `X-RateLimit-Remaining` | Requests remaining in the current window |
+| `X-RateLimit-Reset` | Unix timestamp when the window resets |
+
+<Warning>
+  Exceeding the rate limit returns HTTP `429` with error code `RATE_LIMITED`. Wait until `X-RateLimit-Reset` before retrying.
+</Warning>
+
+## Available Endpoints
+
+<CardGroup cols={3}>
+  <Card title="Palettes" icon="swatchbook" href="/api/palettes">
+    Create, retrieve, update, and delete color palettes.
+  </Card>
+  <Card title="Colors" icon="palette" href="/api/colors">
+    Add, modify, and remove individual colors within a palette.
+  </Card>
+  <Card title="Collections" icon="folder-open" href="/api/collections">
+    Organize palettes into named collections for your projects.
+  </Card>
+</CardGroup>
+
+## Error Codes
+
+When a request fails, the response body includes an `error` message and a machine-readable `code`. Use the table below to handle errors in your application.
+
+| Code | HTTP Status | Description |
+|---|---|---|
+| `UNAUTHORIZED` | 401 | Missing or invalid API key |
+| `FORBIDDEN` | 403 | Valid key but lacks permission for the resource |
+| `NOT_FOUND` | 404 | The requested resource does not exist |
+| `RATE_LIMITED` | 429 | Exceeded 1,000 requests per hour |
+| `INVALID_REQUEST` | 400 | Malformed or missing request body fields |

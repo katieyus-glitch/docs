@@ -1,0 +1,83 @@
+---
+title: "Add llms.txt to make your content AI-discoverable"
+sidebarTitle: "llms.txt"
+description: "Color Cult automatically hosts llms.txt and llms-full.txt so AI tools like ChatGPT and Claude can index and understand your documentation."
+---
+
+As AI assistants become a primary way people discover and consume documentation, making your content readable by those tools matters just as much as making it readable by humans. The `llms.txt` standard gives AI tools a clean, structured entry point into your docs — no HTML parsing required. Color Cult's documentation site already supports this standard out of the box, so AI tools can find and understand your content without any extra work on your part.
+
+## What is llms.txt?
+
+`llms.txt` is an industry-standard plain Markdown file served at `/llms.txt` on a website. It plays a similar role to `robots.txt` and `sitemap.xml`, but instead of directing search engine crawlers, it gives large language models a clear map of your site's most important content. AI tools like ChatGPT, Claude, and Perplexity can fetch this file to understand your site's structure and surface accurate answers to user questions — without having to scrape and interpret raw HTML.
+
+The format is intentionally simple: an H1 title, a blockquote description, and one or more H2 sections containing links to key pages.
+
+```markdown
+# Color Cult Docs
+
+> Discover how to create, manage, and share color palettes with Color Cult.
+
+## Docs
+
+- [Introduction](https://docs.colorcult.com/introduction.md): What Color Cult is and how it works
+- [Quickstart](https://docs.colorcult.com/quickstart.md): Create your first palette in minutes
+- [Palettes](https://docs.colorcult.com/guides/palettes.md): Create and manage color palettes
+- [API Reference](https://docs.colorcult.com/api/introduction.md): REST API for programmatic access
+```
+
+## Automatic llms.txt
+
+Mintlify — the platform that hosts these docs — automatically generates and serves an up-to-date `llms.txt` for every docs site it hosts. There is nothing to configure or maintain. Every time you publish a change, the file reflects your latest content.
+
+You can access the Color Cult docs `llms.txt` at either of these URLs:
+
+- **[https://docs.colorcult.com/llms.txt](https://docs.colorcult.com/llms.txt)**
+- **[https://docs.colorcult.com/.well-known/llms.txt](https://docs.colorcult.com/.well-known/llms.txt)**
+
+Mintlify also generates `/llms-full.txt` — a single file that concatenates the full content of every page in your docs. This is useful for AI tools that need the complete picture in one request, rather than following individual links.
+
+<Tip>
+  Paste **[https://docs.colorcult.com/llms-full.txt](https://docs.colorcult.com/llms-full.txt)** directly into an AI assistant like Claude or ChatGPT to give it full context about Color Cult before asking questions. This works especially well for complex or technical queries.
+</Tip>
+
+## Custom llms.txt
+
+If you want full control over what AI tools see, you can create your own `llms.txt` file at the root of your Mintlify project. This file overrides the auto-generated one, letting you highlight specific pages, reorder sections, or exclude content you don't want AI tools to index.
+
+```markdown
+# Color Cult
+
+> A color palette tool for designers and developers.
+
+## Getting Started
+
+- [Introduction](https://docs.colorcult.com/introduction.md): Overview of Color Cult
+- [Quickstart](https://docs.colorcult.com/quickstart.md): Create your first palette
+
+## API
+
+- [API Overview](https://docs.colorcult.com/api/introduction.md): REST API reference
+- [Authentication](https://docs.colorcult.com/api/authentication.md): How to authenticate
+
+## Optional
+
+- [Figma Integration](https://docs.colorcult.com/integrations/figma.md)
+```
+
+<Note>
+  Your custom `llms.txt` must begin with an H1 heading — this is the only hard requirement. The `## Optional` section is a convention for listing lower-priority pages that AI tools can skip when context space is limited.
+</Note>
+
+## llms.txt vs llms-full.txt
+
+| | **llms.txt** | **llms-full.txt** |
+|---|---|---|
+| **Purpose** | Structured index of key pages with short descriptions | Full content of every docs page in a single file |
+| **Size** | Small — typically a few kilobytes | Large — scales with the size of your docs |
+| **Best for** | Helping AI tools discover and navigate your docs | Giving an AI assistant complete context for in-depth Q&A |
+| **Updates** | Automatically kept in sync by Mintlify | Automatically kept in sync by Mintlify |
+| **URL** | `/llms.txt` and `/.well-known/llms.txt` | `/llms-full.txt` |
+
+## HTTP headers for AI discovery
+
+Mintlify adds HTTP response headers to every page on your docs site so that AI tools can discover `llms.txt` automatically — even if they arrive at a deep-linked page rather than your homepage. These headers include a `Link` header pointing to the `llms.txt` location and an `X-Llms-Txt` header confirming support for the standard. This means AI crawlers do not need to guess where your file lives; every page response points them to it directly.

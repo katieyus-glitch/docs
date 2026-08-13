@@ -1,0 +1,248 @@
+---
+title: "Collections API — group and manage palette collections"
+sidebarTitle: "Collections"
+description: "REST API endpoints to create and manage Color Cult collections. Group palettes by theme, project, or client and access them programmatically."
+---
+
+Collections let you group related palettes together under a single resource — useful for organizing by project, client, brand system, or any other logical boundary. A collection holds references to palettes by their IDs; the palettes themselves are not duplicated or moved. Deleting a collection never affects the palettes inside it.
+
+All requests require an `Authorization: Bearer YOUR_API_KEY` header. Single-object responses wrap the collection in a `data` key; list responses use a `results` array.
+
+---
+
+## Endpoints
+
+### GET /v1/collections
+
+Returns a paginated list of all collections belonging to your account.
+
+<ParamField query="page" type="integer" default="1">
+  The page number to retrieve.
+</ParamField>
+
+<ParamField query="per_page" type="integer" default="20">
+  Number of collections to return per page. Maximum is `100`.
+</ParamField>
+
+```bash
+curl https://api.colorcult.com/v1/collections \
+  -H "Authorization: Bearer YOUR_API_KEY"
+```
+
+**Example response**
+
+```json
+{
+  "results": [
+    {
+      "id": "col_01HZ9YMNP...",
+      "name": "Brand System",
+      "description": "All brand-related palettes",
+      "palette_ids": ["pal_01HZ8XKJQ9...", "pal_02AB..."],
+      "created_at": "2024-06-01T12:00:00Z",
+      "updated_at": "2024-06-20T14:00:00Z"
+    }
+  ]
+}
+```
+
+---
+
+### POST /v1/collections
+
+Creates a new collection. You can optionally seed it with existing palette IDs at creation time, or add palettes later via `PATCH`.
+
+<ParamField body="name" type="string" required>
+  Display name for the collection (e.g. `"Brand System"`).
+</ParamField>
+
+<ParamField body="description" type="string">
+  A short description of the collection's purpose.
+</ParamField>
+
+<ParamField body="palette_ids" type="array">
+  Array of palette ID strings to include in the collection. Each ID must belong to your account (e.g. `["pal_01HZ8XKJQ9...", "pal_02AB..."]`).
+</ParamField>
+
+```bash
+curl -X POST https://api.colorcult.com/v1/collections \
+  -H "Authorization: Bearer YOUR_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "name": "Brand System",
+    "description": "All brand-related palettes",
+    "palette_ids": ["pal_01HZ8XKJQ9...", "pal_02AB..."]
+  }'
+```
+
+**Example response**
+
+```json
+{
+  "data": {
+    "id": "col_01HZ9YMNP...",
+    "name": "Brand System",
+    "description": "All brand-related palettes",
+    "palette_ids": ["pal_01HZ8XKJQ9...", "pal_02AB..."],
+    "created_at": "2024-06-01T12:00:00Z",
+    "updated_at": "2024-06-01T12:00:00Z"
+  }
+}
+```
+
+---
+
+### GET /v1/collections/:id
+
+Retrieves a single collection by ID. Unlike the list endpoint, this response includes full palette objects nested in a `palettes` array — so you get each palette's colors and metadata in one call.
+
+<ParamField path="id" type="string" required>
+  The unique identifier of the collection (e.g. `col_01HZ9YMNP...`).
+</ParamField>
+
+```bash
+curl https://api.colorcult.com/v1/collections/col_01HZ9YMNP... \
+  -H "Authorization: Bearer YOUR_API_KEY"
+```
+
+**Example response**
+
+```json
+{
+  "data": {
+    "id": "col_01HZ9YMNP...",
+    "name": "Brand System",
+    "description": "All brand-related palettes",
+    "palette_ids": ["pal_01HZ8XKJQ9...", "pal_02AB..."],
+    "palettes": [
+      {
+        "id": "pal_01HZ8XKJQ9...",
+        "name": "Brand Colors",
+        "description": "Official brand palette",
+        "colors": [
+          { "hex": "#C94A2F", "name": "Primary",   "role": "primary"   },
+          { "hex": "#E8704A", "name": "Secondary", "role": "secondary" },
+          { "hex": "#9B2D15", "name": "Accent",    "role": "accent"    },
+          { "hex": "#F5F0EE", "name": "Neutral",   "role": "neutral"   }
+        ],
+        "tags": ["brand", "marketing"],
+        "public": false,
+        "created_at": "2024-06-01T12:00:00Z",
+        "updated_at": "2024-06-15T09:30:00Z"
+      }
+    ],
+    "created_at": "2024-06-01T12:00:00Z",
+    "updated_at": "2024-06-20T14:00:00Z"
+  }
+}
+```
+
+<Tip>
+  Use this endpoint when you need to render a full collection preview — the nested `palettes` array saves you from making individual `GET /v1/palettes/:id` calls for each palette.
+</Tip>
+
+---
+
+### PATCH /v1/collections/:id
+
+Updates one or more fields on an existing collection. Only the fields you supply are changed; all other fields retain their current values.
+
+<ParamField path="id" type="string" required>
+  The unique identifier of the collection to update.
+</ParamField>
+
+<ParamField body="name" type="string">
+  New display name for the collection.
+</ParamField>
+
+<ParamField body="description" type="string">
+  New description for the collection.
+</ParamField>
+
+<ParamField body="palette_ids" type="array">
+  Replaces the full list of palette IDs in the collection. To add a single palette, fetch the current `palette_ids`, append the new ID, and submit the updated array.
+</ParamField>
+
+<Note>
+  Updating `palette_ids` performs a full replacement, not a merge. Include every palette ID you want in the collection, not just the new ones.
+</Note>
+
+```bash
+curl -X PATCH https://api.colorcult.com/v1/collections/col_01HZ9YMNP... \
+  -H "Authorization: Bearer YOUR_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "name": "Brand System — 2024",
+    "palette_ids": ["pal_01HZ8XKJQ9...", "pal_02AB...", "pal_03CD..."]
+  }'
+```
+
+**Example response**
+
+```json
+{
+  "data": {
+    "id": "col_01HZ9YMNP...",
+    "name": "Brand System — 2024",
+    "description": "All brand-related palettes",
+    "palette_ids": ["pal_01HZ8XKJQ9...", "pal_02AB...", "pal_03CD..."],
+    "created_at": "2024-06-01T12:00:00Z",
+    "updated_at": "2024-06-20T14:00:00Z"
+  }
+}
+```
+
+---
+
+### DELETE /v1/collections/:id
+
+Permanently deletes a collection. The palettes referenced by the collection are **not** deleted — only the collection record itself is removed.
+
+<ParamField path="id" type="string" required>
+  The unique identifier of the collection to delete.
+</ParamField>
+
+<Note>
+  Deleting a collection is permanent, but it is safe — all palettes that were part of the collection remain intact and accessible via the Palettes API.
+</Note>
+
+```bash
+curl -X DELETE https://api.colorcult.com/v1/collections/col_01HZ9YMNP... \
+  -H "Authorization: Bearer YOUR_API_KEY"
+```
+
+A successful deletion returns `204 No Content` with an empty response body.
+
+---
+
+## Response fields
+
+The following fields appear on every collection object returned by these endpoints.
+
+<ResponseField name="id" type="string">
+  Unique identifier for the collection, prefixed with `col_`.
+</ResponseField>
+
+<ResponseField name="name" type="string">
+  Display name of the collection.
+</ResponseField>
+
+<ResponseField name="description" type="string">
+  Optional description of the collection's purpose.
+</ResponseField>
+
+<ResponseField name="palette_ids" type="array">
+  Ordered array of palette ID strings belonging to this collection.
+</ResponseField>
+
+<ResponseField name="palettes" type="array">
+  Full palette objects, included only on `GET /v1/collections/:id` responses. See the [Palettes API](/api/palettes) for a full description of palette fields.
+</ResponseField>
+
+<ResponseField name="created_at" type="string">
+  ISO 8601 timestamp of when the collection was created.
+</ResponseField>
+
+<ResponseField name="updated_at" type="string">
+  ISO 8601 timestamp of the most recent update.
+</ResponseField>

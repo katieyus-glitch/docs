@@ -1,0 +1,70 @@
+---
+title: "Create and manage color palettes in Color Cult"
+sidebarTitle: "Palettes"
+description: "Learn how to create, edit, tag, and organize color palettes in Color Cult. Add colors by hex, RGB, HSL, or the visual color picker."
+---
+
+Palettes are the core building blocks of Color Cult. Each palette is a named set of two to twenty colors, where every color carries a hex value and can optionally have a human-readable name and a semantic role such as primary, secondary, accent, or neutral. Use palettes to capture a brand identity, experiment with a new color story, or maintain a living reference for a client project — then export, share, or embed them anywhere you need.
+
+## Creating a palette
+
+<Steps>
+  <Step title="Open the New Palette dialog">
+    From the [Color Cult dashboard](https://app.colorcult.com), click **New Palette** in the top-right corner of the palette list.
+  </Step>
+  <Step title="Name your palette">
+    Enter a descriptive name in the **Palette Name** field. A clear name makes it easier to find your palette later, especially once your workspace grows.
+  </Step>
+  <Step title="Add colors">
+    Add colors using any of the three input methods:
+
+    - **Hex input** — Type or paste a hex value (e.g. `#C94A2F`) directly into the color field.
+    - **RGB sliders** — Switch to the RGB tab and drag the red, green, and blue sliders to mix your color.
+    - **Visual color picker** — Click the color swatch to open the full color picker and select a hue visually.
+  </Step>
+  <Step title="Assign roles (optional)">
+    For each color, open the role dropdown and choose a semantic role: **Primary**, **Secondary**, **Accent**, or **Neutral**. Roles are used when exporting to structured formats like CSS custom properties or Figma tokens.
+  </Step>
+  <Step title="Save the palette">
+    Click **Save Palette**. Your new palette appears in the dashboard and is immediately available for export and sharing.
+  </Step>
+</Steps>
+
+## Adding and editing colors
+
+You can refine a palette at any time after it has been saved. Open the palette from your dashboard to access its detail page, then use the tools below.
+
+**Adding new colors**
+
+Click the **+ Add Color** button at the end of the color row. A new empty swatch appears — enter a hex value, use the RGB sliders, or pick a color visually using the color picker.
+
+**Renaming colors and assigning roles**
+
+Click on any color swatch to open its edit panel. Type a custom name into the **Color Name** field (for example, "Rust Red" or "Warm White") and choose a role from the dropdown. Names and roles are saved automatically as you type.
+
+**Reordering colors via drag-and-drop**
+
+Hover over a swatch until the drag handle appears on the left edge, then drag the swatch to its new position in the row. The new order is saved immediately and is reflected in all exports.
+
+## Organizing with tags
+
+Tags let you filter and find palettes quickly across a large workspace. To add tags to a palette:
+
+1. Open the palette detail page.
+2. Click the **Tags** field below the palette name.
+3. Type a tag name and press **Enter** to add it. Repeat for as many tags as you need.
+4. To remove a tag, click the **×** next to its name.
+
+Once tagged, use the search bar on the dashboard and filter by tag to surface related palettes instantly.
+
+## Deleting palettes
+
+To delete a palette, open its detail page, click the **⋯ More** menu in the top-right corner, and select **Delete Palette**. Confirm the action in the dialog that appears.
+
+<Warning>
+  Palette deletion is permanent and cannot be undone. Any palettes removed from Color Cult cannot be recovered. Export or duplicate a palette before deleting it if you may need it later.
+</Warning>
+
+<Tip>
+  Need to create palettes at scale or integrate with a CI/CD pipeline? Use the [Palettes API](/api/palettes) to create, update, and delete palettes programmatically with a simple REST call.
+</Tip>

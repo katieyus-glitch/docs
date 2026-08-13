@@ -1,0 +1,88 @@
+---
+title: "Export color palettes to CSS, Tailwind, and Figma"
+sidebarTitle: "Export"
+description: "Export Color Cult palettes as CSS custom properties, Tailwind config, Figma design tokens, PNG swatches, or SVG files."
+---
+
+Exporting turns your Color Cult palette into production-ready code or design assets. Whether you need CSS variables wired up in a web app, a Tailwind configuration file, structured design tokens for Figma, or visual swatch images for a presentation, the export panel has you covered — all from the same palette in seconds.
+
+## How to export
+
+<Steps>
+  <Step title="Open the palette detail page">
+    From the [Color Cult dashboard](https://app.colorcult.com), click on the palette you want to export.
+  </Step>
+  <Step title="Open the Export panel">
+    Click the **Export** button in the palette actions bar at the top of the page. The export panel slides open on the right side of the screen.
+  </Step>
+  <Step title="Choose a format">
+    Select your target format from the format picker: **CSS Custom Properties**, **Tailwind Config**, **Figma Tokens**, **PNG Swatch**, or **SVG Swatch**.
+  </Step>
+  <Step title="Download or copy">
+    - Click **Download** to save the file directly to your computer.
+    - Click **Copy to Clipboard** to paste the output straight into your code editor or design tool.
+  </Step>
+</Steps>
+
+## Export formats
+
+<Tabs>
+  <Tab title="CSS Custom Properties">
+    The CSS export generates a `:root` block with one custom property per color. Property names are derived from each color's assigned role or name, lowercased and hyphenated. Drop the output into your stylesheet and reference the variables anywhere in your CSS.
+
+    ```css
+    :root {
+      --color-primary: #C94A2F;
+      --color-secondary: #E8704A;
+      --color-accent: #9B2D15;
+      --color-neutral: #F5F0EE;
+    }
+    ```
+  </Tab>
+  <Tab title="Tailwind Config">
+    The Tailwind export produces a `module.exports` configuration snippet that extends Tailwind's default color palette. Merge it into your existing `tailwind.config.js` file — or paste it in as a starting point — to use your palette colors as Tailwind utility classes (e.g. `bg-primary`, `text-accent`).
+
+    ```js
+    module.exports = {
+      theme: {
+        extend: {
+          colors: {
+            primary: '#C94A2F',
+            secondary: '#E8704A',
+            accent: '#9B2D15',
+            neutral: '#F5F0EE',
+          },
+        },
+      },
+    }
+    ```
+  </Tab>
+  <Tab title="Figma Tokens">
+    The Figma Tokens export produces a JSON file structured for use with the [Figma Tokens plugin](https://www.figma.com/community/plugin/843461159747178978). Import the JSON file into the plugin to apply your palette as design tokens across your Figma file.
+
+    ```json
+    {
+      "global": {
+        "primary": { "value": "#C94A2F", "type": "color" },
+        "secondary": { "value": "#E8704A", "type": "color" },
+        "accent": { "value": "#9B2D15", "type": "color" },
+        "neutral": { "value": "#F5F0EE", "type": "color" }
+      }
+    }
+    ```
+  </Tab>
+  <Tab title="PNG Swatch">
+    The PNG export downloads a raster image of your palette swatches at 72 DPI, with each color displayed as an equal-width block and its hex value printed below. Use PNG swatches in slide decks, client documents, mood boards, or anywhere a quick visual reference is useful.
+
+    The image dimensions scale automatically based on the number of colors in your palette.
+  </Tab>
+  <Tab title="SVG Swatch">
+    The SVG export downloads a scalable vector version of your palette swatches. Because SVG is resolution-independent, the file looks sharp at any size — ideal for embedding in design documentation, README files, or print materials.
+
+    The SVG uses inline `fill` attributes for each swatch block, making it easy to edit colors directly in a text editor or vector tool if needed.
+  </Tab>
+</Tabs>
+
+<Tip>
+  Need to automate exports as part of a build process or design system pipeline? The Color Cult REST API supports exporting any palette in all available formats. See the [API reference](https://api.colorcult.com/v1) for endpoint details and authentication instructions.
+</Tip>

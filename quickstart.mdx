@@ -1,47 +1,95 @@
 ---
-title: "Quickstart"
-description: "Begin with a guide on the fastest path to a successful outcome"
+title: "Get started with Color Cult in 5 minutes"
+sidebarTitle: "Quickstart"
+description: "Create your first color palette, get an API key, and make your first API request with Color Cult in just a few steps."
 ---
 
-Describe how someone begins using your product. What is the first thing they need to do? Are there any prerequisites?
+This guide walks you through everything you need to hit the ground running with Color Cult. By the end, you'll have an account set up, a palette created, an API key in hand, and a successful API call under your belt — all in about five minutes.
 
-A quickstart should take someone from zero to using your product. They'll get a quick win and a sense of what they can accomplish.
-
-## Prerequisites
-
-Before you begin, you must have:
-
-- Requirement one (for example, Node.js 18+, a free account, an API key)
-- Requirement two (for example, a compatible device, a compatible browser, a compatible operating system)
-
-## Get started
+<Note>
+  You only need one thing before you start: a Color Cult account. Sign up for free at [app.colorcult.com](https://app.colorcult.com).
+</Note>
 
 <Steps>
-  <Step title="Install">
-    Describe how to install your product or sign up.
-
-    ```bash
-    npm install your-package
-    ```
+  <Step title="Create your account">
+    Head to [app.colorcult.com](https://app.colorcult.com) and click **Sign Up**. Enter your email and choose a password, or continue with Google or GitHub. Once you confirm your email, you'll land on your Color Cult dashboard and you're ready to go.
   </Step>
-  <Step title="Configure">
-    Describe any setup or configuration needed before first use.
 
-    ```bash
-    your-cli init
-    ```
+  <Step title="Create your first palette">
+    From the dashboard, click **New Palette** in the top-right corner. Add colors using any of the three input methods:
+
+    - **Hex code** — type or paste a value like `#3B82F6` directly into the color field.
+    - **RGB values** — switch to RGB mode and enter individual red, green, and blue channel values.
+    - **Color picker** — open the visual picker and drag to find the exact hue and tone you want.
+
+    Add as many colors as you need, give your palette a descriptive name, then click **Save Palette**. Your new palette appears on the dashboard immediately.
   </Step>
-  <Step title="Run it">
-    Show the first thing a user does to see it working.
 
-    ```bash
-    your-cli start
+  <Step title="Get an API key">
+    To access your palettes programmatically, you need an API key.
+
+    1. Click your avatar in the top-right corner and select **Settings**.
+    2. Open the **API Keys** tab.
+    3. Click **Generate New Key**, give it a label (for example, `My First Key`), and confirm.
+    4. Copy the key that appears — you won't be able to see it again after you close the dialog.
+
+    <Warning>
+      Store your API key somewhere safe, such as an environment variable or a secrets manager. Never commit it to source control.
+    </Warning>
+  </Step>
+
+  <Step title="Make your first API call">
+    With your key ready, fetch your palettes from the Color Cult API. Run the following command in your terminal, replacing `YOUR_API_KEY` with the key you just copied:
+
+    <CodeGroup>
+      ```bash cURL
+      curl https://api.colorcult.com/v1/palettes \
+        -H "Authorization: Bearer YOUR_API_KEY"
+      ```
+
+      ```bash HTTPie
+      http GET https://api.colorcult.com/v1/palettes \
+        Authorization:"Bearer YOUR_API_KEY"
+      ```
+    </CodeGroup>
+
+    A successful response returns a JSON object containing your palettes array:
+
+    ```json
+    {
+      "palettes": [
+        {
+          "id": "pal_01hx9fk3m2vqy8bzt4nr7cj5ep",
+          "name": "Ocean Breeze",
+          "colors": ["#0EA5E9", "#38BDF8", "#7DD3FC", "#BAE6FD", "#E0F2FE"],
+          "created_at": "2024-06-01T10:23:45Z",
+          "updated_at": "2024-06-01T10:23:45Z"
+        }
+      ],
+      "total": 1,
+      "page": 1,
+      "per_page": 20
+    }
     ```
+
+    Each object in the `palettes` array includes the palette's unique `id`, its `name`, an ordered array of hex `colors`, and timestamps for when it was created and last updated.
+
+    <Tip>
+      Check the full [API Reference](/api/introduction) for every available endpoint, query parameters for filtering and pagination, and details on managing collections via the API.
+    </Tip>
+  </Step>
+
+  <Step title="Export your palette">
+    Once you're happy with a palette, export it in the format that fits your workflow.
+
+    1. Open the palette from your dashboard by clicking its name.
+    2. Click the **Export** button on the palette detail page.
+    3. Choose your target format:
+       - **CSS Variables** — get a ready-to-paste `:root {}` block with custom property declarations.
+       - **Tailwind Config** — get a `colors` object you can drop straight into `tailwind.config.js`.
+       - **Figma Tokens** — get a JSON token file compatible with the Figma Tokens plugin.
+    4. Click **Copy** or **Download** to grab the output.
+
+    Your palette is now ready to use in code or in your design files.
   </Step>
 </Steps>
-
-<Tip>
-  Give people a way to get help. This could be a link to a support page, a chat with a customer support agent, or a forum for your product.
-
-  Example: Need help? Reach out to us at [support@yourcompany.com](mailto:support@yourcompany.com).
-</Tip>
